@@ -25,8 +25,8 @@ for f in "$@"; do
   dir=$(dirname "$f")
   repo=$(git -C "$dir" remote get-url origin 2>/dev/null | sed -E 's#.*github\.com[:/]##; s#\.git$##')
   name=$(basename "$f" .md); name=${name#task.}
-  unchecked=$(grep -cE '^[[:space:]]*[-*] \[ \]' "$f")
-  total=$(grep -cE '^[[:space:]]*[-*] \[[ xX]\]' "$f")
+  unchecked=$(grep -cE '^[[:space:]]*[-*][[:space:]]+\[ \]' "$f")
+  total=$(grep -cE '^[[:space:]]*[-*][[:space:]]+\[[ xX]\]' "$f")
 
   primary=""
   if [[ -n $repo && $name =~ ^pr_([0-9]+) ]]; then primary="$repo ${BASH_REMATCH[1]}"
