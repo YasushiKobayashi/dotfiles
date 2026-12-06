@@ -114,6 +114,19 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/dotfiles/claude/post-pr-create-assign.sh",
+            "timeout": 60,
+            "statusMessage": "PR にアサインを設定中..."
+          }
+        ]
+      }
+    ],
     "Notification": [
       {
         "hooks": [
