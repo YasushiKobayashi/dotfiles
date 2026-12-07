@@ -50,6 +50,21 @@ else
 fi
 [ -n "$cwd" ] && [ -d "$cwd" ] && cd "$cwd" 2>/dev/null
 
+# push するリポジトリがセッションの cwd と違う（別の worktree など）場合は、そちらで取り込む。
+# `cd <dir> && ... git push` と `git -C <dir> push` を見る（~ と引用符を外す）
+push_dir=""
+if [[ "$cmd" =~ git[[:space:]]+-C[[:space:]]+([^[:space:]\;\&\|]+)[[:space:]]+push ]]; then
+  push_dir="${BASH_REMATCH[1]}"
+elif [[ "$cmd" =~ (^|[\;\&\|][[:space:]]*)cd[[:space:]]+([^[:space:]\;\&\|]+)[[:space:]]*\&\& ]]; then
+  push_dir="${BASH_REMATCH[2]}"
+fi
+if [ -n "$push_dir" ]; then
+  push_dir="${push_dir%\"}"; push_dir="${push_dir#\"}"
+  push_dir="${push_dir%\'}"; push_dir="${push_dir#\'}"
+  push_dir="${push_dir/#\~/$HOME}"
+  [ -d "$push_dir" ] && cd "$push_dir" 2>/dev/null
+fi
+
 # 実際に push でないもの / 取り込みが無意味なものは素通し
 case "$cmd" in
   *"git push"*) ;;
