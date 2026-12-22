@@ -36,7 +36,8 @@ packages:
 - name: hashicorp/terraform-ls@v0.39.1
 - name: juliosueiras/terraform-lsp@v0.0.12
 - name: go-task/task@v3.55.0
-- name: kayac/ecspresso@v3.0.1
+# aqua 2.66.6 が registry の cosign.bundle を cosign に渡さず検証に失敗するため一時的に無効化
+# - name: kayac/ecspresso@v3.0.1
 - name: golangci/golangci-lint@v2.16.0
 - name: oven-sh/bun@bun-v1.5.0
 - name: aws/aws-cli@2.44.6
