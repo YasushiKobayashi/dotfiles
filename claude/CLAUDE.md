@@ -12,6 +12,12 @@
 - push は**作業の区切りでまとめて 1 回**。commit ごとに push しない（CI コスト・bot コメント上書きの抑制）。明示指示か明確な理由（デプロイ確認・レビュー依頼）がない限り自発的に push しない
 - 自分が作っていない差分は commit に含めない（pathspec で限定する）
 
+## 権限・分類器（auto モード）の扱い
+
+- 依頼された操作を「分類器や権限で弾かれるはず」と**予測して断らない**。まず実行し、「できない」と言うのは実際にブロックやエラーが出たときだけ。そのメッセージを原文で示す（破壊的操作の事前確認は従来どおり行う）
+- ブロックされたら止まって報告する。別コマンドでの回避や、平文保存など安全性の低い代替策に勝手に切り替えない（下記 sandbox の TLS 失敗時の再実行は除く）
+- `op` CLI で 1Password のアイテムは作成・更新できる。新規パスワードは `op item create` / `op item edit` の `--generate-password` で生成し、値は表示しない（`--reveal`・`op read`・`password=値` の引数指定は使わない）。既存の値の入力が必要なら、ユーザーが別ターミナルで実行するコマンドを提示する
+
 ## このマシンの sandbox 実行のクセ
 
 - **Go 製 CLI（gh / buf / golangci-lint / terraform 等）の TLS 検証は sandbox 内で失敗しがち**。根本原因は macOS sandbox の `com.apple.trustd.agent` 遮断。対処は **`~/dotfiles/claude/settings.json`（全プロジェクト共通）** の `sandbox.enableWeakerNetworkIsolation: true` + `sandbox.network.allowedDomains`（github 系 / buf.build / npm / golang / pypi 等を 2026-08-07 設定済み）。それでも失敗する場合のみ `dangerouslyDisableSandbox: true` で再実行する
